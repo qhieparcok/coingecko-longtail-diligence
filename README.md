@@ -9,6 +9,8 @@ The agent does not trade. Screening memo only — not investment advice.
 Built for the Superteam Earn hackathon
 **"Long Tail: a CoinGecko API Hackathon on Solana"** (1–15 Dec 2026).
 
+**Live demo:** https://coingecko-longtail-diligence.vercel.app
+
 ## Quickstart
 
 ```bash
@@ -101,8 +103,15 @@ under 50 Weak.
 
 ## Screenshots
 
-> TODO — capture after the Analyst key lands and the UI is final:
-> 1) BONK memo, 2) USDC memo, 3) mock-data badge close-up, 4) mobile view.
+Captured from the live demo on 4 Dec 2026:
+
+![Home page](docs/screenshots/1-home.png)
+
+![BONK memo — 100/100 Strong](docs/screenshots/2-bonk-memo.png)
+
+![USDC memo — 80/100, security section 0/20 with mint/freeze red flags](docs/screenshots/3-usdc-memo.png)
+
+![JUP memo — 80/100, holder-concentration section 0/20 with top-10 red flags](docs/screenshots/4-jup-memo.png)
 
 ## Demo video
 
@@ -113,9 +122,14 @@ under 50 Weak.
 ```text
 src/
   server.ts     # HTTP server (Node built-ins only), /api/diligence pipeline
+  pipeline.ts   # shared diligence pipeline (local server + Vercel function)
   coingecko.ts  # CoinGecko client (demo/pro key handling, 60s cache)
   memo.ts       # memo builder + rubric scoring
   mock.ts       # clearly-labelled mock data for Analyst-only sections
+api/
+  diligence.ts  # Vercel serverless function, GET /api/diligence
 public/
   index.html    # one-page UI (no build step, no external assets)
+docs/
+  screenshots/  # screenshots from the live demo
 ```

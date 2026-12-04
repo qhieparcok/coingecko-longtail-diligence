@@ -180,3 +180,16 @@ src/memo.ts              # memo builder + rubric scoring
 src/mock.ts              # labelled mock data (Analyst-only sections)
 public/index.html        # one-page UI
 ```
+
+## Push ke GitHub — BACA DULU (4 Des 22:42 WIB)
+
+- Repo: https://github.com/qhieparcok/coingecko-longtail-diligence (branch master).
+- JANGAN pakai `git push` dari VM — gagal 401. Kredensial tersimpan (custom.github, PAT scope `repo`) hanya di-swap untuk `api.github.com`, bukan `github.com`.
+- Update kode pakai helper ini (commit lokal dulu, baru jalankan):
+
+```text
+python3 ~/workspace/custom-connectors/custom.github/bin/git-api-push.py ~/workspace/coingecko-longtail-diligence qhieparcok coingecko-longtail-diligence master "<pesan commit>"
+```
+
+- Helper mengunggah semua file terlacak lewat Git Data API (blob → tree → commit → ref) dan memverifikasi tree remote cocok. Riwayat commit lokal TIDAK terbawa ke remote (remote: seed + 1 commit tree penuh per update).
+- Detail lengkap: ~/workspace/custom-connectors/custom.github/CONNECTOR.md
