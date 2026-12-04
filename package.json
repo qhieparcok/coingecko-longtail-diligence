@@ -1,0 +1,1 @@
+{"description":"Token due-diligence agent for Solana — CoinGecko Long Tail hackathon (AI Agents track)","devDependencies":{"@types/node":"^26.6.11","typescript":"^5.9.2"},"engines":{"node":">=22"},"name":"coingecko-longtail-diligence","scripts":{"build":"tsc","dev":"node --watch src/server.ts","start":"node dist/server.js"},"type":"module","version":"0.1.0"}
