@@ -180,7 +180,7 @@ export function buildMemo(inp: MemoInputs): Memo {
     figures: [
       { label: "Mint authority disabled", value: info.mintAuthorityDisabled === null ? "n/a" : String(info.mintAuthorityDisabled), sourceLabel: "CoinGecko onchain token info", sourceUrl: "https://docs.coingecko.com/reference/token-info", mock: isMock("security") },
       { label: "Freeze authority disabled", value: info.freezeAuthorityDisabled === null ? "n/a" : String(info.freezeAuthorityDisabled), sourceLabel: "CoinGecko onchain token info", sourceUrl: "https://docs.coingecko.com/reference/token-info", mock: isMock("security") },
-      { label: "GT score", value: info.gtScore === null ? "n/a" : String(info.gtScore), sourceLabel: "CoinGecko onchain token info", sourceUrl: "https://docs.coingecko.com/reference/token-info", mock: isMock("security") },
+      { label: "GT score", value: info.gtScore === null ? "n/a" : info.gtScore.toFixed(2), sourceLabel: "CoinGecko onchain token info", sourceUrl: "https://docs.coingecko.com/reference/token-info", mock: isMock("security") },
       { label: "Honeypot", value: info.honeypot ?? "n/a", sourceLabel: "CoinGecko onchain token info", sourceUrl: "https://docs.coingecko.com/reference/token-info", mock: isMock("security") },
       { label: "Developer holding", value: info.devHoldingPct === null ? "n/a" : `${info.devHoldingPct}%`, sourceLabel: "CoinGecko onchain token info", sourceUrl: "https://docs.coingecko.com/reference/token-info", mock: isMock("security") },
     ],

@@ -193,3 +193,7 @@ python3 ~/workspace/custom-connectors/custom.github/bin/git-api-push.py ~/worksp
 
 - Helper mengunggah semua file terlacak lewat Git Data API (blob → tree → commit → ref) dan memverifikasi tree remote cocok. Riwayat commit lokal TIDAK terbawa ke remote (remote: seed + 1 commit tree penuh per update).
 - Detail lengkap: ~/workspace/custom-connectors/custom.github/CONNECTOR.md
+
+## Deploy ulang Vercel (helper lokal — JANGAN commit)
+- Proyek Vercel `coingecko-longtail-diligence` TIDAK terhubung ke git, jadi perubahan kode tidak auto-deploy.
+- Redeploy manual: `python3 deploy-vercel.py` (pakai konektor Vercel, target production). Script ini helper lokal saja — sudah ada di .gitignore, jangan commit ke repo publik.
